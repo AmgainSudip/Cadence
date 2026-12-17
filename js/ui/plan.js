@@ -15,7 +15,7 @@ export function renderPlan(state, questionBank){
     }
     if (i === state.today && !state.finished) cls = 'today';
     if (i === state.selectedDay) cls += ' selected';
-    return `<div class="cal-cell ${cls}" data-action="select-day" data-day="${i}">${d.dayNumber}</div>`;
+    return `<button type="button" class="cal-cell ${cls}" aria-label="Day ${d.dayNumber}: ${d.tasks.length} tasks" aria-pressed="${i === state.selectedDay}" data-action="select-day" data-day="${i}">${d.dayNumber}</button>`;
   }).join('');
 
   let detail = '';

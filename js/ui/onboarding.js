@@ -2,6 +2,7 @@
 
 export function renderOnboarding(state, questionBank, handlers){
   const cfg = state.config;
+  const progress = Math.round(state.step / 3 * 100);
   let body = '';
 
   if (state.step === 1){
@@ -69,5 +70,11 @@ export function renderOnboarding(state, questionBank, handlers){
     `;
   }
 
-  return `<div class="onboard">${body}</div>`;
+  return `<div class="onboard">
+    <div class="onboarding-progress" role="progressbar" aria-label="Setup progress"
+      aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100">
+      <span style="width:${progress}%"></span>
+    </div>
+    ${body}
+  </div>`;
 }
